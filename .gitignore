@@ -1,0 +1,8 @@
+node_modules
+dist
+# Sources lourdes (Blender, packs bruts) : gardées en local seulement
+assets-src/
+*.blend
+*.blend1
+*.zip
+.DS_Store

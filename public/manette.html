@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Test manette - Slapshot Rush</title>
+<style>
+body{background:#0b1020;color:#fff;font:16px system-ui;padding:24px}
+h1{margin-top:0}.pad{background:#18203a;border-radius:10px;padding:14px;margin:12px 0}
+.b{display:inline-block;min-width:34px;padding:6px;margin:3px;border-radius:6px;background:#2a3355;text-align:center}
+.b.on{background:#5cff8d;color:#000;font-weight:bold}#none{color:#ffd23f;font-size:20px}
+</style></head><body>
+<h1>Test de manette</h1>
+<p id="none">Aucune manette détectée. Branche-la, puis <b>appuie sur un bouton</b> : le navigateur ne la montre qu'après un premier appui.</p>
+<div id="pads"></div>
+<script>
+const names={0:'A',1:'B',2:'X',3:'Y',4:'LB',5:'RB',6:'LT',7:'RT',8:'Select',9:'Start',10:'L3',11:'R3',12:'↑',13:'↓',14:'←',15:'→',16:'Home'};
+function loop(){
+  const pads=[...(navigator.getGamepads?navigator.getGamepads():[])].filter(Boolean);
+  document.getElementById('none').style.display=pads.length?'none':'block';
+  document.getElementById('pads').innerHTML=pads.map(p=>`<div class="pad"><b>Manette ${p.index+1}</b> : ${p.id}<br>
+    Disposition : <b>${p.mapping||'non standard'}</b> · ${p.buttons.length} boutons · ${p.axes.length} axes<br>
+    Sticks : ${p.axes.map(a=>a.toFixed(2)).join(' / ')}<br>
+    ${p.buttons.map((b,i)=>`<span class="b ${b.pressed||b.value>0.4?'on':''}">${names[i]??i}</span>`).join('')}</div>`).join('');
+  requestAnimationFrame(loop);
+}
+loop();
+</script></body></html>
